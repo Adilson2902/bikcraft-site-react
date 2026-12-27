@@ -13,21 +13,21 @@ function Qualidade() {
         <ul className="qualidade_lista">
             <li className="grid-1-3">
                <h3>Durabilidade</h3> 
-               <p>Ainda assim, existem dúvidas a respeito de como a necessidade de renovação</p>
+               <p>Peças fáceis de revisar para acompanhar muitos quilômetros de pedal.</p>
             </li>
 
             <li className="grid-1-3">
-               <h3>Designe</h3> 
-               <p>Ainda assim, existem dúvidas a respeito de como a necessidade de renovação</p>
+               <h3>Design</h3> 
+               <p>Cores e acabamentos para criar uma bicicleta com a sua identidade.</p>
             </li>
             <li className="grid-1-3">
                <h3>Sustentabilidade</h3> 
-               <p>Ainda assim, existem dúvidas a respeito de como a necessidade de renovação</p>
+               <p>Uma alternativa de transporte para percorrer a cidade a pedal.</p>
             </li>
         </ul>
         <div className="call">
                 <p>conheça mais nossa história</p>
-                <Link to="" className="btn btn-preto">Sobre</Link>
+                <Link to="/sobre" className="btn btn-preto">Sobre</Link>
             </div>
      </section>
     )

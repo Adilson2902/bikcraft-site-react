@@ -1,4 +1,4 @@
-import react from 'react'
+
 import './portfolio.css'
 import esportes from '../../assets/portfolio/esporte.jpg'
 import passeio from '../../assets/portfolio/passeio.jpg'
@@ -27,7 +27,7 @@ function Portfolio(){
 
             <div className="call">
                 <p>conheça mais nosso portfólio</p>
-                <Link className="btn ">Portfólio</Link>
+                <Link to="/portfolio" className="btn">Ver portfólio</Link>
             </div>
             </div>
 

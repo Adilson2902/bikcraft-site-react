@@ -15,7 +15,7 @@ function Produtos(){
                     <img src={Produto} alt="bikcraft passeio"></img>
                     </div>
                     <h3>Passeio</h3>
-                    <p>Ainda sim, existem dúvidas a respeito de com a necessidade de renovação</p>
+                    <p>Da padaria ao parque, uma opção confortável para trajetos urbanos.</p>
                 </li>
 
                 <li className="grid-1-3">
@@ -23,19 +23,19 @@ function Produtos(){
                     <img src={Esporte} alt="Esportes"></img>
                     </div>
                     <h3>Esporte</h3>
-                    <p>Ainda sim, existem dúvidas a respeito de com a necessidade de renovação</p>
+                    <p>Para quem gosta de ganhar ritmo nos treinos e explorar novas rotas.</p>
                 </li>
                 <li className="grid-1-3">
                 <div className="produtos_icones">
                     <img src={Retro} alt="Retro"></img>
                     </div>
                     <h3>Retro</h3>
-                    <p>Ainda sim, existem dúvidas a respeito de com a necessidade de renovação</p>
+                    <p>Linhas clássicas e detalhes que remetem às primeiras bicicletas.</p>
                 </li>
             </ul>
             <div className="call">
-                <p>clique aqui e veja os detalhes dos produtos </p>
-                <Link to="" className="btn btn-preto">Produtos</Link>
+                <p>Conheça os detalhes de cada modelo. </p>
+                <Link to="/produtos" className="btn btn-preto">Produtos</Link>
             </div>
         </section>
     )

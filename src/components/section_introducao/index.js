@@ -1,4 +1,4 @@
-import react from 'react'
+
 import { Link } from 'react-router-dom'
 import './section_introducao.css'
 
@@ -6,7 +6,7 @@ function Introducao(){
     return(
         <section className='introducao'>
             <div className="container ">
-        <h1>Bicicletas Feitas a mão</h1>
+        <h1>Bicicletas feitas à mão</h1>
         <div className="text">
         <blockquote className="quote-externo ">    
             <p>"Não tenha nada em sua casa que você não considere útil ou acredita ser bonito"
@@ -15,7 +15,7 @@ function Introducao(){
             <cite>William Morris</cite>
         </blockquote>
        
-       <Link className="btn ">Orçamento</Link>
+       <Link to="/contato" className="btn">Pedir orçamento</Link>
        </div>
         </div>
         </section>
@@ -24,4 +24,3 @@ function Introducao(){
 
 
 export default Introducao
-

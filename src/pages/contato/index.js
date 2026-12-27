@@ -1,80 +1,48 @@
+import { useState } from 'react'
 import Menu from '../../components/menu'
-import './contato.css'
-import Facebook from '../../assets/redes-sociais/facebook.svg'
-import Instagram from '../../assets/redes-sociais/instagram.svg'
-import Twitter from '../../assets/redes-sociais/twitter.svg'
 import Footer from '../../components/footer'
-
 import Mapa from '../../assets/endereco-bikcraft.jpg'
-import { Link } from 'react-router-dom'
-function Contatos() {
-    
-    return(
-        <div>
-        <Menu></Menu>
-    <section className="introducao-interna  interna_contato">
-                <div className="container">
-                    <h1>Portfólio</h1>
-                    <p>conheça os projetos que amamos mostrar</p>
-                </div>
-                
-                </section>  
-               
-                <section className="contato_page container">
+import './contato.css'
 
+export default function Contatos() {
+  const [draft, setDraft] = useState('')
+  function prepare(event) {
+    event.preventDefault()
+    const data = new FormData(event.currentTarget)
+    const fields = ['Nome', 'E-mail', 'Telefone', 'Pedido']
+    setDraft(fields.map(label => label + ' · ' + data.get(label)).join('\n'))
+  }
 
-  
-    <form id="form_orcamento"  className="grid-8 contato-form">
-         <label form="nome">Nome</label>
-         <input type="text" id="nome" ></input>   
-         <label form="email">E-mail</label>
-         <input type="text" id="e-mail" ></input> 
-         <label form="telefone">Telefone</label>
-         <input type="text" id="telefone" ></input>    
-         <label from="espec">Espeficicações</label>
-         <textarea id="espec"></textarea> 
-         <button type="submit" className="btn btn-preto">Enviar</button>
-    </form>
-
-    <div className="contato_dados grid-8">
-        <h3>Contato Dados</h3>
-        <span>+55 21 98264 4557</span>
-        <span >orcamento@bikcraft.com</span>
-        <span>Rua ali Perto - Botafogo </span>
-        <span>Rio de Janeiro - RJ - Brasil</span>
-        <h3>Redes Sociais</h3>
-        
-                        <ul>
-                                <li>
-                                    <Link to="" className="linki-contato"><img src={Facebook}></img></Link>  
-                                    </li>
-                                    <li>
-                                    <Link to="" className="linki-contato"><img src={Instagram}></img></Link>  
-                                    </li>
-                                    <li>
-                                    <Link to="" className="linki-contato"><img src={Twitter}></img></Link>  
-                                    </li>
-                                </ul>
-
-    
-</div>
-
-</section>
-
-<section className="container contato-mapa"> 
-        <Link to=""><img src={Mapa} alt="endereco" className="grid-16"></img> </Link>
-
-</section>
-
-            
-        
-                <Footer></Footer>
+  return <>
+    <Menu />
+    <main>
+      <section className="introducao-interna interna_contato">
+        <div className="container"><h1>Contato</h1><p>Planeje sua bicicleta</p></div>
+      </section>
+      <section className="contato_page container">
+        <form className="grid-8 contato-form" onSubmit={prepare} onChange={() => setDraft('')}>
+          <label htmlFor="nome">Nome</label>
+          <input id="nome" name="Nome" autoComplete="name" required />
+          <label htmlFor="email">E-mail</label>
+          <input type="email" id="email" name="E-mail" autoComplete="email" required />
+          <label htmlFor="telefone">Telefone (opcional)</label>
+          <input type="tel" id="telefone" name="Telefone" autoComplete="tel" />
+          <label htmlFor="espec">Modelo e especificações</label>
+          <textarea id="espec" name="Pedido" required maxLength={1200} />
+          <button type="submit" className="btn btn-preto">Preparar pedido</button>
+          <p role="status">{draft ? 'Pedido pronto para copiar. Nenhum dado foi enviado.' : 'Gere um rascunho nesta página para enviar por e-mail.'}</p>
+          {draft && <textarea aria-label="Texto do pedido" value={draft} readOnly onFocus={event => event.target.select()} />}
+        </form>
+        <div className="contato_dados grid-8">
+          <h2>Fale com a Bikcraft</h2>
+          <a href="tel:+5521982644557">+55 21 98264 4557</a>
+          <a href="mailto:orcamento@bikcraft.com">orcamento@bikcraft.com</a>
+          <span>Rua Ali Perto, Botafogo</span>
+          <span>Rio de Janeiro, RJ</span>
         </div>
-    )
+      </section>
+      <div className="container contato-mapa"><img src={Mapa} alt="Mapa da oficina em Botafogo" /></div>
+    </main>
+    <Footer />
+  </>
 }
-
-
-
-
-
-export default Contatos

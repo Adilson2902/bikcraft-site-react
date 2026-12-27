@@ -1,5 +1,5 @@
 import './home.css'
-import react from 'react'
+
 import Menu from '../../components/menu'
 import Introducao from '../../components/section_introducao'
 import Produtos from '../../components/produtos'
@@ -12,14 +12,16 @@ function Home(){
     return(
         
 
-        <body>
+        <>
             <Menu></Menu>
-            <Introducao></Introducao>
+            <main>
+            <Introducao />
             <Produtos></Produtos>
             <Portfolio></Portfolio>
-            <Qualidade></Qualidade>
+            <Qualidade />
+            </main>
             <Footer></Footer>
-       </body>
+       </>
     )
 }
 
